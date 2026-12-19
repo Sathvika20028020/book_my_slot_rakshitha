@@ -50,12 +50,15 @@
                         </a>
                     </li>
 
-                   <!-- Superadmin Bookings -->
+<!-- Superadmin Bookings -->
 <li class="sidebar-list">
     <a class="sidebar-link sidebar-title link-nav {{ request()->routeIs('superadmin.bookings.*') ? 'active' : '' }}"
-       href="{{ route('bookings.index') }}">
+       href="{{ route('superadmin.bookings.index') }}">
 
-        <span><i class="bi bi-calendar2-check-fill me-2"></i></span>
+        <span>
+            <i class="bi bi-calendar2-check-fill me-2"></i>
+        </span>
+
         <span>Bookings</span>
     </a>
 </li>

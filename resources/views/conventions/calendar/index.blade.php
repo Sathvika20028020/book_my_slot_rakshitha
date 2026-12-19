@@ -394,7 +394,7 @@
     };
 
     // Existing customer booking details page
-   const customerBookingUrl = @json(route('bookings.show'));
+   const customerBookingUrl = @json(route('conventions.bookings.show'));
     function renderCalendar(year, month) {
         currentYear = year;
         currentMonth = month;

@@ -215,10 +215,10 @@ Route::get('/user/payments/{booking}', function ($booking) {
 
 
 // SUPERADMIN BOOKINGS
-Route::prefix('bookings')->name('bookings.')->group(function () {
-    Route::view('/', 'superadmin.bookings.index')->name('index');
-    Route::view('/show', 'superadmin.bookings.show')->name('show');
-});
+// Route::prefix('bookings')->name('bookings.')->group(function () {
+//     Route::view('/', 'superadmin.bookings.index')->name('index');
+//     Route::view('/show', 'superadmin.bookings.show')->name('show');
+// });
 
 // SUPERADMIN CENTERS
 Route::prefix('centers')->name('centers.')->group(function () {
@@ -295,5 +295,16 @@ Route::prefix('conventions-preview')->name('conventions.preview.')->group(functi
             'previewId' => $id
         ]);
     })->name('venues.show');
+
+});
+
+// TEMPORARY SUPERADMIN BOOKINGS DESIGN PREVIEW
+Route::prefix('superadmin/bookings')->group(function () {
+
+    Route::view('/', 'superadmin.bookings.index')
+        ->name('superadmin.bookings.index');
+
+    Route::view('/show', 'superadmin.bookings.show')
+        ->name('superadmin.bookings.show');
 
 });
