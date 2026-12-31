@@ -447,7 +447,7 @@
             <!-- Footer Sign In Link -->
             <div class="text-center mt-4 pt-3 border-top small text-muted">
                 Already registered?
-                <a href="{{ url('/') }}"
+                 <a href="{{ route('user.login') }}"
                    class="text-dark fw-bold text-decoration-none">
                     Sign In from Homepage
                 </a>

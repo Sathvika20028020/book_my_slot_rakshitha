@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('title', 'Book My Slot – Premier Convention Centre & Banquet Hall Booking')
-@section('meta_description', 'Discover and book convention centres, banquet halls, and wedding mandapams with real-time slot locking.')
+@section('meta_description', 'Discover and book convention centres, banquet halls, and wedding mantapams with real-time slot locking.')
 
 @section('content')
 
@@ -364,6 +364,157 @@
             font-size: 12px;
         }
     }
+
+    /* Featured Convention Centres pagination */
+    #venuePagination {
+        padding-bottom: 15px;
+    }
+
+    #venuePagination .page-btn {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 12px;
+        border: 1px solid #ddd;
+        background: #fff;
+        color: #333;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all .2s ease;
+    }
+
+    #venuePagination .page-btn:hover,
+    #venuePagination .page-btn.active {
+        background: #212529;
+        color: #fff;
+        border-color: #212529;
+    }
+
+    #venuePagination .page-btn:disabled {
+        opacity: .4;
+        cursor: not-allowed;
+    }
+
+    .venue-grid-item.pagination-hidden,
+    .venue-grid-item.filter-hidden {
+        display: none !important;
+    }
+
+    .custom-budget-fields .form-control {
+        min-width: 0;
+    }
+    .custom-budget-fields .form-control:focus {
+        border-color: #c49a45;
+        box-shadow: 0 0 0 .15rem rgba(196, 154, 69, .15);
+    }
+
+
+/* =====================================
+   CUSTOM BUDGET - MATCH EXISTING FILTER DESIGN
+===================================== */
+
+.custom-budget-fields {
+    margin-top: 10px;
+    padding: 14px;
+    background: #fffaf1;
+    border: 1px solid #eadfc9;
+    border-radius: 9px;
+}
+
+.custom-budget-fields label {
+    display: block;
+    margin-bottom: 7px;
+    color: #555;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.custom-budget-fields .form-control {
+    width: 100%;
+    height: 39px;
+    min-height: 39px;
+    padding: 7px 11px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #fff;
+    color: #252525;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.custom-budget-fields .form-control::placeholder {
+    color: #999;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.custom-budget-fields .form-control:focus {
+    border-color: #c59b48;
+    box-shadow: 0 0 0 3px rgba(197, 155, 72, .12);
+    outline: none;
+}
+
+.custom-budget-fields small,
+.custom-budget-fields .form-text {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   EXISTING PAGINATION - KEEP DESIGN
+===================================== */
+
+#venuePagination {
+    padding-bottom: 15px;
+}
+
+#venuePagination .page-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+#venuePagination .page-btn:hover,
+#venuePagination .page-btn.active {
+    background: #212529;
+    color: #fff;
+    border-color: #212529;
+}
+
+#venuePagination .page-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.venue-grid-item.pagination-hidden,
+.venue-grid-item.filter-hidden {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .custom-budget-fields {
+        padding: 11px;
+    }
+
+    .custom-budget-fields label {
+        font-size: 11px;
+    }
+
+    .custom-budget-fields .form-control {
+        font-size: 13px;
+    }
+}
+
+
 </style>
 
 
@@ -383,7 +534,7 @@
         </h1>
 
         <p class="hero-subtitle mb-4">
-            Discover verified banquet halls, marriage mandapams, and auditoriums. Check date-wise slot availability and reserve instantly with zero double-booking risk.
+            Discover verified banquet halls, marriage mantapas, and auditoriums. Check date-wise slot availability and reserve instantly with zero double-booking risk.
         </p>
 
 
@@ -453,7 +604,7 @@
                 <a href="#venues" class="text-decoration-none">
                     <div class="p-3 rounded-4 bg-light text-center h-100 border transition-all hover-shadow">
                         <div class="fs-2 text-danger mb-2"><i class="bi bi-heart-fill"></i></div>
-                        <h6 class="fw-bold text-dark mb-1 small">Mandapams</h6>
+                        <h6 class="fw-bold text-dark mb-1 small">Mantapas</h6>
                         <small class="text-muted d-block">Weddings</small>
                     </div>
                 </a>
@@ -502,7 +653,6 @@
     </div>
 </section>
 
-<!-- 3. FEATURED VENUES (HIGH IMPACT CARDS) -->
 <section class="py-5 bg-light" id="venues">
     <div class="container-xl">
         <div class="d-flex justify-content-between align-items-end mb-4">
@@ -510,7 +660,10 @@
                 <h3 class="fw-bold text-dark mb-1">Featured Convention Centres</h3>
                 <p class="text-muted small mb-0">Verified venues with live date-wise availability.</p>
             </div>
-            <a href="#search-section" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">View All</a>
+            <a href="javascript:void(0);" id="viewAllVenues"
+   class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
+    View All
+</a>
         </div>
 
 
@@ -569,7 +722,7 @@
                     <select id="filterVenueType" class="form-select">
                         <option value="">All Types</option>
                         <option value="convention">Convention Centre</option>
-                        <option value="mandapam">Marriage Mandapam</option>
+                        <option value="mantapa">Marriage Mantapa</option>
                         <option value="banquet">Banquet Hall</option>
                         <option value="auditorium">Auditorium</option>
                         <option value="lawn">Open Lawn</option>
@@ -600,7 +753,26 @@
                         <option value="150000">Up to ₹1.5 Lakh</option>
                         <option value="200000">Up to ₹2 Lakh</option>
                         <option value="500000">Up to ₹5 Lakh</option>
+                        <option value="custom">Custom Budget</option>
                     </select>
+
+                    <div id="customBudgetFields" class="custom-budget-fields mt-2" style="display: none;">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label for="customBudgetMin" class="form-label small mb-1">Minimum (₹)</label>
+                                <input type="number" id="customBudgetMin" class="form-control form-control-sm"
+                                    min="0" step="1000" placeholder="Min amount">
+                            </div>
+                            <div class="col-6">
+                                <label for="customBudgetMax" class="form-label small mb-1">Maximum (₹)</label>
+                                <input type="number" id="customBudgetMax" class="form-control form-control-sm"
+                                    min="0" step="1000" placeholder="Max amount">
+                            </div>
+                        </div>
+                        <small id="customBudgetError" class="text-danger d-none" role="alert">
+                            Enter a valid budget range. Maximum must be greater than or equal to minimum.
+                        </small>
+                    </div>
                 </div>
 
                 <!-- RATING -->
@@ -677,6 +849,26 @@
             </div>
 
         </div>
+        <!-- NO HALLS FOUND MESSAGE -->
+<div id="noVenuesFound" class="col-12 text-center py-5" style="display: none;">
+    <div class="py-4">
+        <i class="bi bi-search text-muted" style="font-size: 45px;"></i>
+
+        <h5 class="fw-bold text-dark mt-3">
+            No Halls Found
+        </h5>
+
+        <p class="text-muted mb-3">
+            Sorry, no convention centres or halls match your search.
+            Please try another location or change your filters.
+        </p>
+
+        <button type="button" id="noVenueResetBtn"
+            class="btn btn-dark rounded-pill px-4">
+            Reset Search
+        </button>
+    </div>
+</div>
 
         <div class="row g-4">
             <!-- Venue 1 -->
@@ -734,7 +926,7 @@
 
             <!-- Venue 2 -->
             <div class="col-12 col-md-6 col-lg-4 venue-grid-item"
-                data-type="mandapam"
+                data-type="mantapa"
                 data-location="t nagar chennai"
                 data-city="chennai"
                 data-capacity="1200"
@@ -743,7 +935,7 @@
                 data-facilities="ac kitchen rooms">
                 <div class="venue-card-clean h-100 d-flex flex-column">
                     <div class="venue-thumb">
-                        <img src="https://images.unsplash.com/photo-1545232979-fbf68fe9b1af?auto=format&fit=crop&w=700&q=80" alt="Sri Venkateswara Kalyana Mandapam">
+                        <img src="https://images.unsplash.com/photo-1545232979-fbf68fe9b1af?auto=format&fit=crop&w=700&q=80" alt="Sri Venkateswara Kalyana Mantapa">
                         <span class="badge bg-success position-absolute top-0 start-0 m-3 px-2 py-1 small fw-bold">
                             <i class="bi bi-patch-check-fill me-1"></i>VERIFIED
                         </span>
@@ -756,7 +948,7 @@
                             <span><i class="bi bi-geo-alt-fill text-gold me-1"></i>T. Nagar, Chennai</span>
                             <span><i class="bi bi-star-fill text-gold me-1"></i>4.8 (142)</span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-2">Sri Venkateswara Kalyana Mandapam</h5>
+                        <h5 class="fw-bold text-dark mb-2">Sri Venkateswara Kalyana Mantapa</h5>
                         <div class="d-flex flex-wrap gap-2 mb-3 small text-muted">
                             <span><i class="bi bi-people me-1"></i>1,200 Seated</span>
                             <span>•</span>
@@ -870,7 +1062,7 @@
                         </div>
                         <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <span class="small text-muted">
-                                Advance: <strong class="text-success">25%</strong>
+                                Advance: <strong class="text-success" id="publicVenueAdvance">25%</strong>
                             </span>
 
                             <div class="d-flex gap-2">
@@ -889,416 +1081,649 @@
                 </div>
             </div>
         </div>
+
+        <!-- VENUE PAGINATION -->
+        <div id="venuePagination"
+             class="d-flex justify-content-center align-items-center gap-2 flex-wrap mt-5"
+             aria-label="Venue pages">
+        </div>
+
     </div>
 </section>
 
+
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const venueCards = Array.from(
+        document.querySelectorAll('#venues .venue-grid-item')
+    );
+
+    const locationInput = document.getElementById('venueLocationSearch');
+    const suggestionsBox = document.getElementById('locationSuggestions');
+    const clearLocationBtn = document.getElementById('clearLocationSearch');
+
+    const filterPanel = document.getElementById('venueFilterPanel');
+    const filterButton = document.getElementById('toggleVenueFilters');
+
+    const typeFilter = document.getElementById('filterVenueType');
+    const capacityFilter = document.getElementById('filterCapacity');
+    const priceFilter = document.getElementById('filterPrice');
+    const customBudgetFields = document.getElementById('customBudgetFields');
+    const customBudgetMin = document.getElementById('customBudgetMin');
+    const customBudgetMax = document.getElementById('customBudgetMax');
+    const customBudgetError = document.getElementById('customBudgetError');
+    const ratingFilter = document.getElementById('filterRating');
+
+    const resultCount = document.getElementById('venueResultCount');
+    const activeFilterCount = document.getElementById('activeFilterCount');
+    const noVenuesFound = document.getElementById('noVenuesFound');
+    const pagination = document.getElementById('venuePagination');
+
+    const venuesPerPage = 6;
+    let currentPage = 1;
+    let matchingVenueCards = [];
+    let selectedLocation = '';
+
+    // =====================================
+    // EXISTING OWNER PROFILE FUNCTIONALITY
+    // =====================================
+
     const savedVenueProfile = localStorage.getItem('bookMySlotsOwnerProfile');
 
     if (savedVenueProfile) {
-        const venueProfile = JSON.parse(savedVenueProfile);
-        document.getElementById('publicVenueName').textContent = venueProfile.name;
-        document.getElementById('publicVenueLocation').textContent = `${venueProfile.area}, ${venueProfile.city}`;
-        document.getElementById('publicVenueCapacity').textContent = `${Number(venueProfile.capacity).toLocaleString()} Seated`;
-        document.getElementById('publicVenueAdvance').textContent = `${venueProfile.advance}%`;
-    }
+        try {
+            const venueProfile = JSON.parse(savedVenueProfile);
 
+            const name = document.getElementById('publicVenueName');
+            const location = document.getElementById('publicVenueLocation');
+            const capacity = document.getElementById('publicVenueCapacity');
+            const advance = document.getElementById('publicVenueAdvance');
 
-    document.addEventListener('DOMContentLoaded', function() {
+            if (name && venueProfile.name) {
+                name.textContent = venueProfile.name;
+            }
 
-        const venueCards = Array.from(
-            document.querySelectorAll('.venue-grid-item')
-        );
+            if (location) {
+                location.textContent =
+                    `${venueProfile.area || ''}, ${venueProfile.city || ''}`;
+            }
 
-        const locationInput = document.getElementById('venueLocationSearch');
-        const suggestionsBox = document.getElementById('locationSuggestions');
-        const clearLocationBtn = document.getElementById('clearLocationSearch');
+            if (capacity && venueProfile.capacity !== undefined) {
+                capacity.textContent =
+                    `${Number(venueProfile.capacity).toLocaleString()} Seated`;
+            }
 
-        const filterPanel = document.getElementById('venueFilterPanel');
-        const filterButton = document.getElementById('toggleVenueFilters');
+            if (advance && venueProfile.advance !== undefined) {
+                advance.textContent = `${venueProfile.advance}%`;
+            }
 
-        const typeFilter = document.getElementById('filterVenueType');
-        const capacityFilter = document.getElementById('filterCapacity');
-        const priceFilter = document.getElementById('filterPrice');
-        const ratingFilter = document.getElementById('filterRating');
+            const ownerCard = document.querySelector(
+                '#venues .venue-grid-item:has(#publicVenueName)'
+            );
 
-        const resultCount = document.getElementById('venueResultCount');
-        const activeFilterCount = document.getElementById('activeFilterCount');
+            if (ownerCard) {
+                ownerCard.dataset.location =
+                    `${venueProfile.area || ''} ${venueProfile.city || ''}`;
 
-        let selectedLocation = '';
+                ownerCard.dataset.city =
+                    (venueProfile.city || '').toLowerCase();
 
-        // =====================================
-        // EXISTING OWNER PROFILE FUNCTIONALITY
-
-        const savedVenueProfile = localStorage.getItem(
-            'bookMySlotsOwnerProfile'
-        );
-
-        if (savedVenueProfile) {
-            try {
-                const venueProfile = JSON.parse(savedVenueProfile);
-
-                const name = document.getElementById('publicVenueName');
-                const location = document.getElementById('publicVenueLocation');
-                const capacity = document.getElementById('publicVenueCapacity');
-                const advance = document.getElementById('publicVenueAdvance');
-
-                if (name) name.textContent = venueProfile.name;
-                if (location) {
-                    location.textContent =
-                        `${venueProfile.area}, ${venueProfile.city}`;
-                }
-
-                if (capacity) {
-                    capacity.textContent =
-                        `${Number(venueProfile.capacity).toLocaleString()} Seated`;
-                }
-
-                if (advance) {
-                    advance.textContent = `${venueProfile.advance}%`;
-                }
-
-                // Update searchable attributes of owner-submitted venue.
-                const ownerCard = document.querySelector(
-                    '.venue-grid-item:has(#publicVenueName)'
-                );
-
-                if (ownerCard) {
-                    ownerCard.dataset.location =
-                        `${venueProfile.area} ${venueProfile.city}`;
-
-                    ownerCard.dataset.city = venueProfile.city;
+                if (venueProfile.capacity !== undefined) {
                     ownerCard.dataset.capacity = venueProfile.capacity;
                 }
-
-            } catch (error) {
-                console.error('Unable to read saved venue profile:', error);
             }
+
+        } catch (error) {
+            console.error('Unable to read saved venue profile:', error);
+        }
+    }
+
+    // =====================================
+    // BENGALURU LOCATION SUGGESTIONS
+    // =====================================
+
+    const bengaluruLocations = [
+        'Bengaluru',
+        'Bangalore',
+        'Whitefield',
+        'HSR Layout',
+        'Electronic City',
+        'Sarjapur Road',
+        'Marathahalli',
+        'Indiranagar',
+        'Koramangala',
+        'Jayanagar',
+        'JP Nagar',
+        'Banashankari',
+        'Basavanagudi',
+        'Rajajinagar',
+        'Malleshwaram',
+        'Hebbal',
+        'Yelahanka',
+        'Bannerghatta Road',
+        'BTM Layout',
+        'Bellandur',
+        'Mahadevapura',
+        'KR Puram',
+        'Vijayanagar',
+        'RR Nagar',
+        'Kengeri',
+        'Devanahalli',
+        'Hennur',
+        'Thanisandra',
+        'Domlur',
+        'MG Road',
+        'HSR Sector 1',
+        'HSR Sector 2',
+        'HSR Sector 3',
+        'HSR Sector 4',
+        'HSR Sector 5',
+        'HSR Sector 6',
+        'HSR Sector 7'
+    ];
+
+    function normalizeLocation(value) {
+        return (value || '')
+            .toLowerCase()
+            .trim()
+            .replace(/bangalore/g, 'bengaluru')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/\s+/g, ' ');
+    }
+
+    function showSuggestions(query) {
+        if (!suggestionsBox) return;
+
+        suggestionsBox.innerHTML = '';
+
+        if (!query.trim()) {
+            suggestionsBox.classList.remove('show');
+            return;
         }
 
-        // BENGALURU LOCATION SUGGESTIONS
+        const normalizedQuery = normalizeLocation(query);
 
-        const bengaluruLocations = [
-            'Bengaluru',
-            'Bangalore',
-            'Whitefield',
-            'HSR Layout',
-            'Electronic City',
-            'Sarjapur Road',
-            'Marathahalli',
-            'Indiranagar',
-            'Koramangala',
-            'Jayanagar',
-            'JP Nagar',
-            'Banashankari',
-            'Basavanagudi',
-            'Rajajinagar',
-            'Malleshwaram',
-            'Hebbal',
-            'Yelahanka',
-            'Bannerghatta Road',
-            'BTM Layout',
-            'Bellandur',
-            'Mahadevapura',
-            'KR Puram',
-            'Vijayanagar',
-            'RR Nagar',
-            'Kengeri',
-            'Devanahalli',
-            'Hennur',
-            'Thanisandra',
-            'Domlur',
-            'MG Road',
-            'HSR Sector 1',
-            'HSR Sector 2',
-            'HSR Sector 3',
-            'HSR Sector 4',
-            'HSR Sector 5',
-            'HSR Sector 6',
-            'HSR Sector 7'
-        ];
+        const matches = bengaluruLocations.filter(location =>
+            normalizeLocation(location).includes(normalizedQuery)
+        ).slice(0, 8);
 
-        function normalizeLocation(value) {
-            return value
-                .toLowerCase()
-                .trim()
-                .replace(/bangalore/g, 'bengaluru')
-                .replace(/[^a-z0-9\s]/g, ' ')
-                .replace(/\s+/g, ' ');
+        if (!matches.length) {
+            suggestionsBox.classList.remove('show');
+            return;
         }
 
-        function showSuggestions(query) {
+        matches.forEach(location => {
+            const item = document.createElement('div');
+            item.className = 'location-suggestion-item';
 
-            suggestionsBox.innerHTML = '';
+            const icon = document.createElement('i');
+            icon.className = 'bi bi-geo-alt';
 
-            if (!query.trim()) {
+            const text = document.createElement('span');
+            text.textContent = location;
+
+            item.append(icon, text);
+
+            item.addEventListener('click', function () {
+                locationInput.value = location;
+                selectedLocation = location;
                 suggestionsBox.classList.remove('show');
-                return;
-            }
-
-            const normalizedQuery = normalizeLocation(query);
-
-            const matches = bengaluruLocations.filter(location =>
-                normalizeLocation(location).includes(normalizedQuery)
-            ).slice(0, 8);
-
-            if (!matches.length) {
-                suggestionsBox.classList.remove('show');
-                return;
-            }
-
-            matches.forEach(location => {
-
-                const item = document.createElement('div');
-
-                item.className = 'location-suggestion-item';
-
-                const icon = document.createElement('i');
-                icon.className = 'bi bi-geo-alt';
-
-                const text = document.createElement('span');
-                text.textContent = location;
-
-                item.append(icon, text);
-
-                item.addEventListener('click', function() {
-
-                    locationInput.value = location;
-                    selectedLocation = location;
-
-                    suggestionsBox.classList.remove('show');
-
-                    applyFilters();
-                });
-
-                suggestionsBox.appendChild(item);
+                applyFilters();
             });
 
-            suggestionsBox.classList.add('show');
-        }
+            suggestionsBox.appendChild(item);
+        });
 
-        locationInput.addEventListener('input', function() {
+        suggestionsBox.classList.add('show');
+    }
 
+    if (locationInput && suggestionsBox && clearLocationBtn) {
+        locationInput.addEventListener('input', function () {
             selectedLocation = '';
-
-            clearLocationBtn.style.display =
-                this.value ? 'block' : 'none';
-
+            clearLocationBtn.style.display = this.value ? 'block' : 'none';
             showSuggestions(this.value);
         });
 
-        locationInput.addEventListener('focus', function() {
+        locationInput.addEventListener('focus', function () {
             if (this.value) showSuggestions(this.value);
         });
 
-        clearLocationBtn.addEventListener('click', function() {
-
+        clearLocationBtn.addEventListener('click', function () {
             locationInput.value = '';
             selectedLocation = '';
-
             this.style.display = 'none';
             suggestionsBox.classList.remove('show');
-
             applyFilters();
         });
 
-        document.addEventListener('click', function(event) {
-
+        document.addEventListener('click', function (event) {
             if (!event.target.closest('.venue-location-wrap')) {
                 suggestionsBox.classList.remove('show');
             }
         });
+    }
 
-        // FILTER PANEL OPEN / CLOSE
+    // =====================================
+    // FILTER PANEL OPEN / CLOSE
+    // =====================================
 
-        filterButton.addEventListener('click', function() {
+    if (filterButton && filterPanel) {
+        filterButton.addEventListener('click', function () {
             filterPanel.classList.toggle('show');
         });
+    }
 
-        document.getElementById('closeVenueFilters')
-            .addEventListener('click', function() {
-                filterPanel.classList.remove('show');
-            });
+    const closeFiltersButton = document.getElementById('closeVenueFilters');
 
-        // SEARCH AND FILTER FUNCTION
+    if (closeFiltersButton && filterPanel) {
+        closeFiltersButton.addEventListener('click', function () {
+            filterPanel.classList.remove('show');
+        });
+    }
 
-        function applyFilters() {
+    // =====================================
+    // PAGINATION
+    // =====================================
 
-            const location = normalizeLocation(
-                selectedLocation || locationInput.value
+    function renderVenuePagination() {
+        const totalPages = Math.ceil(
+            matchingVenueCards.length / venuesPerPage
+        );
+
+        // Hide pagination if there is only one page or no results.
+        if (totalPages <= 1) {
+            pagination.innerHTML = '';
+        } else {
+            let paginationHTML = '';
+
+            paginationHTML += `
+                <button type="button"
+                    class="page-btn"
+                    data-page="${currentPage - 1}"
+                    aria-label="Previous page"
+                    ${currentPage === 1 ? 'disabled' : ''}>
+                    &laquo;
+                </button>
+            `;
+
+            for (let page = 1; page <= totalPages; page++) {
+                paginationHTML += `
+                    <button type="button"
+                        class="page-btn ${page === currentPage ? 'active' : ''}"
+                        data-page="${page}"
+                        aria-label="Page ${page}"
+                        aria-current="${page === currentPage ? 'page' : 'false'}">
+                        ${page}
+                    </button>
+                `;
+            }
+
+            paginationHTML += `
+                <button type="button"
+                    class="page-btn"
+                    data-page="${currentPage + 1}"
+                    aria-label="Next page"
+                    ${currentPage === totalPages ? 'disabled' : ''}>
+                    &raquo;
+                </button>
+            `;
+
+            pagination.innerHTML = paginationHTML;
+        }
+
+        const startIndex = (currentPage - 1) * venuesPerPage;
+        const endIndex = startIndex + venuesPerPage;
+
+        matchingVenueCards.forEach((card, index) => {
+            card.classList.toggle(
+                'pagination-hidden',
+                index < startIndex || index >= endIndex
+            );
+        });
+    }
+
+    pagination.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-page]');
+
+        if (!button || button.disabled) return;
+
+        const selectedPage = Number(button.dataset.page);
+        const totalPages = Math.ceil(
+            matchingVenueCards.length / venuesPerPage
+        );
+
+        if (
+            !Number.isInteger(selectedPage) ||
+            selectedPage < 1 ||
+            selectedPage > totalPages
+        ) {
+            return;
+        }
+
+        currentPage = selectedPage;
+        renderVenuePagination();
+
+        document.getElementById('venues').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    });
+
+    // =====================================
+    // SEARCH AND FILTER FUNCTION
+    // =====================================
+
+    function applyFilters() {
+        if (typeof isCustomBudgetValid === 'function' && !isCustomBudgetValid()) return;
+
+        const location = normalizeLocation(
+            selectedLocation || (locationInput ? locationInput.value : '')
+        );
+
+        const type = typeFilter ? typeFilter.value : '';
+        const capacity = capacityFilter ? capacityFilter.value : '';
+        const selectedPrice = priceFilter ? priceFilter.value : '';
+        const isCustomBudget = selectedPrice === 'custom';
+        const customMin = customBudgetMin && customBudgetMin.value !== ''
+            ? Number(customBudgetMin.value) : null;
+        const customMax = customBudgetMax && customBudgetMax.value !== ''
+            ? Number(customBudgetMax.value) : null;
+        const minRating = ratingFilter ? ratingFilter.value : '';
+
+        const selectedFacilities = Array.from(
+            document.querySelectorAll('.facility-option:checked')
+        ).map(input => input.value);
+
+        matchingVenueCards = [];
+
+        venueCards.forEach(card => {
+            const cardLocation = normalizeLocation(
+                card.dataset.location || ''
             );
 
-            const type = typeFilter.value;
+            const cardType = card.dataset.type || '';
+            const cardCapacity = Number(card.dataset.capacity || 0);
+            const cardPrice = Number(card.dataset.price || 0);
+            const cardRating = Number(card.dataset.rating || 0);
 
-            const capacity = capacityFilter.value;
-            const maxPrice = priceFilter.value;
-            const minRating = ratingFilter.value;
+            const cardFacilities = (
+                card.dataset.facilities || ''
+            ).split(/\s+/).filter(Boolean);
 
-            const selectedFacilities = Array.from(
-                document.querySelectorAll('.facility-option:checked')
-            ).map(input => input.value);
-
-            let visibleCount = 0;
-
-            venueCards.forEach(card => {
-
-                const cardLocation = normalizeLocation(
-                    card.dataset.location || ''
+            const locationMatch = !location ||
+                cardLocation.includes(location) ||
+                (
+                    location === 'bengaluru' &&
+                    (card.dataset.city || '').toLowerCase() === 'bengaluru'
                 );
 
-                const cardType = card.dataset.type || '';
+            const typeMatch = !type || cardType === type;
 
-                const cardCapacity = Number(card.dataset.capacity || 0);
-                const cardPrice = Number(card.dataset.price || 0);
-                const cardRating = Number(card.dataset.rating || 0);
-
-                const cardFacilities = (
-                    card.dataset.facilities || ''
-                ).split(/\s+/).filter(Boolean);
-
-                // Location matching
-                const locationMatch = !location ||
-                    cardLocation.includes(location) ||
-                    (
-                        location === 'bengaluru' &&
-                        card.dataset.city === 'bengaluru'
-                    );
-
-                // Venue type matching
-                const typeMatch = !type || cardType === type;
-
-                // Capacity: show venues that can accommodate the selected guest count.
-                const capacityMatch = !capacity ||
-                    (
-                        capacity === '2501' ?
-                        cardCapacity > 2000 :
-                        cardCapacity >= Number(capacity)
-                    );
-
-                // Price matching
-                const priceMatch = !maxPrice ||
-                    cardPrice <= Number(maxPrice);
-
-                // Rating matching
-                const ratingMatch = !minRating ||
-                    cardRating >= Number(minRating);
-
-                // All selected facilities must be available
-                const facilitiesMatch = selectedFacilities.every(
-                    facility => cardFacilities.includes(facility)
+            const capacityMatch = !capacity ||
+                (
+                    capacity === '2501'
+                        ? cardCapacity > 2000
+                        : cardCapacity >= Number(capacity)
                 );
 
-                const isMatch =
-                    locationMatch &&
-                    typeMatch &&
-                    capacityMatch &&
-                    priceMatch &&
-                    ratingMatch &&
-                    facilitiesMatch;
+            const priceMatch = isCustomBudget
+                ? ((customMin === null || cardPrice >= customMin) &&
+                   (customMax === null || cardPrice <= customMax))
+                : (!selectedPrice || cardPrice <= Number(selectedPrice));
 
-                card.classList.toggle('filter-hidden', !isMatch);
+            const ratingMatch = !minRating ||
+                cardRating >= Number(minRating);
 
-                if (isMatch) visibleCount++;
-            });
+            const facilitiesMatch = selectedFacilities.every(
+                facility => cardFacilities.includes(facility)
+            );
 
-            resultCount.textContent =
-                `${visibleCount} ${visibleCount === 1 ? 'venue' : 'venues'} found`;
+            const isMatch =
+                locationMatch &&
+                typeMatch &&
+                capacityMatch &&
+                priceMatch &&
+                ratingMatch &&
+                facilitiesMatch;
 
-            const activeCount =
-                (location ? 1 : 0) +
-                (type ? 1 : 0) +
-                (capacity ? 1 : 0) +
-                (maxPrice ? 1 : 0) +
-                (minRating ? 1 : 0) +
-                selectedFacilities.length;
+            card.classList.toggle('filter-hidden', !isMatch);
+            card.classList.remove('pagination-hidden');
 
-            activeFilterCount.textContent = activeCount;
+            if (isMatch) {
+                matchingVenueCards.push(card);
+            }
+        });
 
+        const visibleCount = matchingVenueCards.length;
+
+        resultCount.textContent =
+            `${visibleCount} ${visibleCount === 1 ? 'venue' : 'venues'} found`;
+
+        noVenuesFound.style.display =
+            visibleCount === 0 ? 'block' : 'none';
+
+        const activeCount =
+            (location ? 1 : 0) +
+            (type ? 1 : 0) +
+            (capacity ? 1 : 0) +
+            (selectedPrice ? 1 : 0) +
+            (minRating ? 1 : 0) +
+            selectedFacilities.length;
+
+        activeFilterCount.textContent = activeCount;
+
+        if (clearLocationBtn && locationInput) {
             clearLocationBtn.style.display =
                 locationInput.value ? 'block' : 'none';
         }
 
-        // SEARCH BUTTON
+        // Every new search/filter starts from page 1.
+        currentPage = 1;
+        renderVenuePagination();
+    }
 
-        document.getElementById('searchVenuesBtn')
-            .addEventListener('click', function() {
+    // =====================================
+    // SEARCH BUTTON
+    // =====================================
 
-                selectedLocation = locationInput.value;
+    const searchButton = document.getElementById('searchVenuesBtn');
 
+    if (searchButton && locationInput) {
+        searchButton.addEventListener('click', function () {
+            selectedLocation = locationInput.value;
+
+            if (suggestionsBox) {
                 suggestionsBox.classList.remove('show');
+            }
 
-                applyFilters();
+            applyFilters();
 
-                document.getElementById('venues').scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+            document.getElementById('venues').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
             });
+        });
+    }
 
-        locationInput.addEventListener('keydown', function(event) {
-
+    if (locationInput) {
+        locationInput.addEventListener('keydown', function (event) {
             if (event.key === 'Enter') {
                 event.preventDefault();
 
                 selectedLocation = this.value;
-                suggestionsBox.classList.remove('show');
+
+                if (suggestionsBox) {
+                    suggestionsBox.classList.remove('show');
+                }
 
                 applyFilters();
-
-                document.getElementById('venues').scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-        });
-
-        // APPLY FILTER BUTTON
-
-        document.getElementById('applyVenueFilters')
-            .addEventListener('click', function() {
-
-                applyFilters();
-
-                filterPanel.classList.remove('show');
 
                 document.getElementById('venues').scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
                 });
-            });
+            }
+        });
+    }
 
-        // CLEAR ALL FILTERS
+    // =====================================
+    // APPLY FILTER BUTTON
+    // =====================================
 
-        function resetFilters() {
+    // =====================================
+    // CUSTOM BUDGET FILTER
+    // =====================================
 
-            typeFilter.value = '';
-            capacityFilter.value = '';
-            priceFilter.value = '';
-            ratingFilter.value = '';
+    function updateCustomBudgetVisibility() {
+        const showCustom = priceFilter && priceFilter.value === 'custom';
+        if (customBudgetFields) {
+            customBudgetFields.style.display = showCustom ? 'block' : 'none';
+        }
+        if (!showCustom && customBudgetError) {
+            customBudgetError.classList.add('d-none');
+        }
+    }
 
-            document.querySelectorAll('.facility-option')
-                .forEach(input => input.checked = false);
+    if (priceFilter) {
+        priceFilter.addEventListener('change', updateCustomBudgetVisibility);
+    }
 
-            locationInput.value = '';
-            selectedLocation = '';
+    function isCustomBudgetValid() {
+        if (!priceFilter || priceFilter.value !== 'custom') return true;
 
-            clearLocationBtn.style.display = 'none';
+        const minValue = customBudgetMin && customBudgetMin.value !== ''
+            ? Number(customBudgetMin.value) : null;
+        const maxValue = customBudgetMax && customBudgetMax.value !== ''
+            ? Number(customBudgetMax.value) : null;
 
-            suggestionsBox.classList.remove('show');
+        const valid = (minValue === null || minValue >= 0) &&
+            (maxValue === null || maxValue >= 0) &&
+            (minValue !== null || maxValue !== null) &&
+            (minValue === null || maxValue === null || maxValue >= minValue);
 
+        if (customBudgetError) {
+            customBudgetError.classList.toggle('d-none', valid);
+        }
+        return valid;
+    }
+
+    const applyButton = document.getElementById('applyVenueFilters');
+
+    if (applyButton) {
+        applyButton.addEventListener('click', function () {
+            if (!isCustomBudgetValid()) return;
             applyFilters();
+
+            if (filterPanel) {
+                filterPanel.classList.remove('show');
+            }
+
+            document.getElementById('venues').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+    }
+
+    // =====================================
+    // CLEAR / RESET FILTERS
+    // =====================================
+
+    [customBudgetMin, customBudgetMax].forEach(input => {
+        if (input) {
+            input.addEventListener('input', function () {
+                if (customBudgetError) customBudgetError.classList.add('d-none');
+            });
+        }
+    });
+
+    function resetFilters() {
+        if (typeFilter) typeFilter.value = '';
+        if (capacityFilter) capacityFilter.value = '';
+        if (priceFilter) priceFilter.value = '';
+        if (customBudgetMin) customBudgetMin.value = '';
+        if (customBudgetMax) customBudgetMax.value = '';
+        if (customBudgetFields) customBudgetFields.style.display = 'none';
+        if (customBudgetError) customBudgetError.classList.add('d-none');
+        if (ratingFilter) ratingFilter.value = '';
+
+        document.querySelectorAll('.facility-option').forEach(input => {
+            input.checked = false;
+        });
+
+        if (locationInput) {
+            locationInput.value = '';
         }
 
-        document.getElementById('clearAllFilters')
-            .addEventListener('click', resetFilters);
+        selectedLocation = '';
 
-        document.getElementById('resetVenueFilters')
-            .addEventListener('click', resetFilters);
+        if (clearLocationBtn) {
+            clearLocationBtn.style.display = 'none';
+        }
 
-        // Initial result count
+        if (suggestionsBox) {
+            suggestionsBox.classList.remove('show');
+        }
+
         applyFilters();
+    }
 
-    });
+    const clearAllButton = document.getElementById('clearAllFilters');
+    const resetButton = document.getElementById('resetVenueFilters');
+
+    if (clearAllButton) {
+        clearAllButton.addEventListener('click', resetFilters);
+    }
+
+    if (resetButton) {
+        resetButton.addEventListener('click', resetFilters);
+    }
+
+    // =====================================
+    // VIEW ALL VENUES
+    // =====================================
+
+    const viewAllButton = document.getElementById('viewAllVenues');
+
+    if (viewAllButton) {
+        viewAllButton.addEventListener('click', function (event) {
+            event.preventDefault();
+
+            // Clear search and filters, then show all halls across pages.
+            resetFilters();
+
+            document.getElementById('venues').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+    }
+
+    // =====================================
+    // NO HALLS FOUND - RESET SEARCH
+    // =====================================
+
+    const noVenueResetButton = document.getElementById('noVenueResetBtn');
+
+    if (noVenueResetButton) {
+        noVenueResetButton.addEventListener('click', function () {
+            resetFilters();
+
+            document.getElementById('venues').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+    }
+
+    // Initial display
+    applyFilters();
+
+});
 </script>
+
+
 
 <!-- 4. HOW IT WORKS (3 SIMPLE STEPS)-->
 <section class="py-5 bg-white border-top border-bottom" id="how-it-works">
